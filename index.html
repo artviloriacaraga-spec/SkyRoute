@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyRoute Flight Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="logo">✈</span><div><strong>SKYROUTE</strong><small>FLIGHT SIMULATOR</small></div></div>
+      <div class="route"><span>RPLL</span><b>MANILA</b><i>→</i><span>RPVM</span><b>CEBU</b></div>
+      <button id="menuBtn" class="secondary">MAIN MENU</button>
+    </header>
+
+    <main>
+      <section id="menuScreen" class="menu-screen">
+        <div class="menu-card">
+          <p class="eyebrow">WELCOME ABOARD</p>
+          <h1>YOUR JOURNEY<br><span>STARTS HERE.</span></h1>
+          <p class="intro">Explore a simple browser-based flight simulator. Practice basic flight controls and enjoy changing weather conditions.</p>
+          <button id="playBtn" class="primary">START FLIGHT</button>
+          <p class="small-note">Educational prototype · Not for real-world flight training</p>
+        </div>
+      </section>
+
+      <section id="simScreen" class="sim-screen hidden">
+        <div class="scene">
+          <canvas id="flightCanvas"></canvas>
+          <div class="hud">
+            <div><small>AIRSPEED</small><strong id="speed">180</strong><small> KTS</small></div>
+            <div><small>ALTITUDE</small><strong id="altitude">5,000</strong><small> FT</small></div>
+            <div><small>HEADING</small><strong id="heading">090</strong><small> °</small></div>
+            <div><small>VERTICAL SPEED</small><strong id="verticalSpeed">0</strong><small> FPM</small></div>
+          </div>
+          <div class="scene-label">SKYROUTE • TRAINING FLIGHT</div>
+        </div>
+
+        <aside class="control-panel">
+          <h2>FLIGHT CONTROLS</h2>
+          <label for="throttle">Throttle <span id="throttleValue">55%</span></label>
+          <input id="throttle" type="range" min="0" max="100" value="55">
+          <label for="weather">Weather</label>
+          <select id="weather">
+            <option value="clear">Clear sky</option>
+            <option value="cloudy">Cloudy</option>
+            <option value="rain">Rain</option>
+          </select>
+          <div class="control-buttons">
+            <button id="climbBtn" class="secondary">Climb ▲</button>
+            <button id="descendBtn" class="secondary">Descend ▼</button>
+            <button id="leftBtn" class="secondary">Turn ◀</button>
+            <button id="rightBtn" class="secondary">Turn ▶</button>
+          </div>
+          <button id="atcBtn" class="primary full">REQUEST ATC UPDATE</button>
+          <div class="atc-box"><small>ATC COMMUNICATION</small><p id="atcText">Welcome to SkyRoute. Flight information is ready.</p></div>
+          <div class="passengers"><span>Passengers</span><strong id="passengerCount">86 / 120</strong></div>
+          <button id="boardBtn" class="secondary full">BOARD PASSENGERS</button>
+          <button id="backBtn" class="text-button">← Back to Main Menu</button>
+        </aside>
+      </section>
+    </main>
+    <footer>SKYROUTE FLIGHT SIMULATOR <span>FREE EDUCATIONAL DEMO</span></footer>
+  </div>
+  <script type="module" src="simulator.js"></script>
+</body>
+</html>
